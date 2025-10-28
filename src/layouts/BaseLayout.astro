@@ -1,0 +1,98 @@
+---
+import "../styles/global.css";
+
+const { title = "Studio", description = "Home studio portfolio" } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/gear", label: "Gear" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/contact", label: "Contact" },
+];
+---
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} | Studio Stork</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Dark mode init -->
+    <script is:inline>
+        (function() {
+          const ls = localStorage.getItem('theme');
+          const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (ls === 'dark' || (!ls && prefers)) document.documentElement.classList.add('dark');
+        })();
+      </script>
+  </head>
+
+  <body class="font-sans bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+    <div class="min-h-dvh flex flex-col">
+      <!-- NAVBAR -->
+      <header class="sticky top-0 z-50 border-b border-neutral-200/40 dark:border-neutral-800/60 bg-white/70 dark:bg-neutral-950/40 backdrop-blur">
+        <div class="container-global h-14 flex items-center justify-between">
+          <a href="/" class="font-bold tracking-tight">Studio Stork</a>
+          <nav class="hidden md:flex items-center gap-5 text-sm">
+            {nav.map(({ href, label }) => (
+              <a
+                href={href}
+                class={`relative py-1 transition 
+                  ${path === href ? 'text-brand-600' : 'text-neutral-600 dark:text-neutral-300'}
+                  hover:text-brand-600
+                  after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-brand-600
+                  hover:after:w-full after:transition-[width]`}
+              >{label}</a>
+            ))}
+          </nav>
+      
+          <div class="flex items-center gap-2">
+            <button
+  class="btn-outline text-xs"
+  onclick="
+    const c=document.documentElement.classList;
+    const d=c.toggle('dark');
+    localStorage.setItem('theme', d ? 'dark' : 'light');
+  "
+>
+  Dark
+</button>
+
+      
+            <button class="md:hidden btn-outline text-xs" onclick="document.getElementById('mnav')?.classList.toggle('hidden')">
+              Menu
+            </button>
+          </div>
+        </div>
+      
+        <!-- mobile nav -->
+        <div id="mnav" class="md:hidden hidden border-t border-neutral-200/40 dark:border-neutral-800/60">
+          <div class="container-global py-2 flex flex-col gap-2 text-sm">
+            {nav.map(({ href, label }) => (
+              <a href={href} class={`py-1 ${path === href ? 'text-brand-600' : 'text-neutral-700 dark:text-neutral-300'}`}>{label}</a>
+            ))}
+          </div>
+        </div>
+      </header>
+      
+
+      <main class="flex-1">
+        <div class="fade-in-up container-global">
+          <slot />
+        </div>
+      </main>
+
+      <footer class="border-t border-neutral-200/40 dark:border-neutral-800/60">
+        <div class="container-global py-6 text-sm text-neutral-500">
+          © {new Date().getFullYear()} Studio Stork — all rights reserved.
+        </div>
+      </footer>
+      
+    </div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const works = [
+  { img: '/images/project-01.jpg', title: 'Lunethera — singiel', tag: 'Produkcja + miks' },
+  { img: '/images/project-02.jpg', title: 'Purple Riot — EP', tag: 'Miks + master' },
+  { img: '/images/project-03.jpg', title: 'Cover — viral', tag: 'Produkcja' },
+];
+---
+<BaseLayout title="Portfolio">
+  <section class="section">
+    <h1 class="title-1 mb-6">Portfolio</h1>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {works.map((w) => (
+        <a href="#" class="card overflow-hidden group">
+          <div class="relative">
+            <img src={w.img} alt={w.title}
+              class="w-full h-48 object-cover transition group-hover:scale-105"
+              loading="lazy" />
+            <span class="absolute top-2 left-2 chip backdrop-blur-sm">{w.tag}</span>
+          </div>
+          <div class="p-4">
+            <h2 class="font-semibold">{w.title}</h2>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

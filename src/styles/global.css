@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@reference "tailwindcss";
+
+/* --- KOLORY MARKI --- */
+@theme {
+  --color-brand-50:  #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #5458e4;
+  --color-brand-700: #4338ca;
+}
+
+/* --- BASE --- */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 antialiased;
+  }
+
+  /* Lekkie „powietrze” w tle tylko w jasnym motywie */
+  :root:not(.dark) body {
+    background-image:
+      radial-gradient(1200px 500px at 10% -5%, rgba(99, 102, 241, 0.06), transparent 45%),
+      radial-gradient(900px 400px at 90% -10%, rgba(99, 102, 241, 0.05), transparent 55%);
+    background-repeat: no-repeat;
+  }
+
+  /* Czytelniejsze neutralne kolory w light */
+  :root:not(.dark) .prose p,
+  :root:not(.dark) .prose li {
+    @apply text-neutral-700;
+  }
+}
+
+/* --- UTILITIES --- */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium
+         transition active:scale-[0.98] focus:outline-none focus-visible:ring-2
+         focus-visible:ring-brand-500/60 hover:shadow-lg;
+}
+
+/* --- COMPONENTS --- */
+@layer components {
+  /* Globalny kontener – wspólne marginesy i szerokość */
+  .container-global {
+    @apply mx-auto w-full max-w-6xl px-3 md:px-6;
+  }
+
+  /* Przyciski */
+  .btn-primary {
+    @apply btn bg-brand-500 text-white hover:opacity-95;
+  }
+
+  .btn-outline {
+    @apply btn border border-neutral-300/80 text-neutral-800 hover:border-brand-500/70
+           dark:border-neutral-700/60 dark:text-neutral-100;
+  }
+
+  /* Chip / badge */
+  .chip {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium
+           bg-neutral-100 text-neutral-700
+           dark:bg-neutral-800 dark:text-neutral-200;
+  }
+
+  /* Karta / panel */
+  .card {
+    @apply rounded-2xl transition hover:shadow-lg backdrop-blur-sm
+           bg-white border border-neutral-200/70
+           dark:bg-neutral-900/50 dark:border-neutral-800/60;
+  }
+
+  /* Pola formularzy */
+  .input {
+    @apply w-full rounded-xl px-3 py-2 outline-none focus:ring-2 ring-brand-500/60 placeholder:text-neutral-400
+           bg-white border border-neutral-300/70 text-neutral-900
+           dark:bg-transparent dark:border-neutral-700 dark:text-neutral-100;
+  }
+
+  .label {
+    @apply block text-sm mb-1 text-neutral-600 dark:text-neutral-300;
+  }
+
+  /* Sekcje i tytuły */
+  .section {
+    @apply py-12 md:py-10;
+  }
+
+  .title-1 {
+    @apply text-3xl md:text-5xl font-extrabold leading-tight tracking-tight;
+  }
+
+  .title-2 {
+    @apply text-2xl font-semibold;
+  }
+
+  /* Wrapper strony (jeśli używany) */
+  .page {
+    @apply mx-auto w-full max-w-6xl px-3 md:px-6;
+  }
+}
+
+@layer components {
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out both;
+    }
+  }

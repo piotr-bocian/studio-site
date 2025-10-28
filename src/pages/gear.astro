@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const gear = [
+  {
+    category: "Microphones",
+    items: [
+      "Shure SM7B",
+      "Shure SM57",
+      "Blue Bluebird",
+      "MXL 2006",
+    ],
+  },
+  {
+    category: "Audio Interfaces",
+    items: [
+    "SSL 2+ MKII",
+      "Presonus Audiobox 96",
+    ],
+  },
+  {
+    category: "Monitors & Headphones",
+    items: [
+      "Yamaha HS8",
+      "AKG K-701",
+      "AKG K-92",
+      "AKG K-371"
+    ],
+  },
+  {
+    category: "Guitars & Basses",
+    items: [
+      "Fender Standard MiM Stratocaster",
+      "Fender Standard MiM Telecaster",
+      "Fender Player Telecaster",
+      "PRS SE Tremonti",
+      "PRS SE SVN 7 strings",
+      "Ibanez SR",
+      "Takamine",
+    ],
+  },
+  {
+    category: "Software & Plugins",
+    items: [
+      "Steinberg Cubase",
+      "Cockos Reaper",
+      "Waves Suite",
+      "Valhalla DSP",
+    ],
+  },
+  {
+    category: "Other",
+    items: [
+    ],
+  },
+];
+---
+
+<BaseLayout title="Gear" description="Lista sprzętu wykorzystywanego w Studio Stork.">
+  <section class="section container-global">
+    <h1 class="title-1 mb-8">Gear</h1>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      {gear.map(({ category, items }) => (
+        <div>
+          <h2 class="title-2 mb-3 text-brand-600 dark:text-brand-400">{category}</h2>
+          <ul class="list-disc list-inside space-y-1 text-neutral-700 dark:text-neutral-300">
+            {items.map((it) => (
+              <li>{it}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

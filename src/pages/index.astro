@@ -1,16 +1,31 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
+<BaseLayout title="Home" description="Domowe studio — produkcja, miks, mastering.">
+  <section class="section">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="chip mb-3">Studio domowe</span>
+        <h1 class="title-1">
+          Domowe studio nagrań – 
+          <span class="bg-gradient-to-r from-brand-500 to-indigo-400 bg-clip-text text-transparent drop-shadow-md">
+            brzmienie
+          </span>, które pracuje dla Ciebie.
+        </h1>
+        <p class="mt-5 text-neutral-600 dark:text-neutral-300 max-w-prose">
+          Produkcja, miks, mastering. Gitara, bas, syntezatory, klimat.
+        </p>
+        <div class="mt-8 flex gap-3">
+          <a href="/portfolio" class="btn btn-primary">Zobacz portfolio</a>
+          <a href="/contact" class="btn btn-outline">Skontaktuj się</a>
+        </div>
+      </div>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+      <div class="text-center">
+        <img src="/images/studio-hero.jpg" alt="Studio setup"
+          class="w-full h-full object-cover rounded-2xl ring-1 ring-white/10 dark:ring-white/5 shadow-2xl" />
+        <p class="text-sm text-neutral-400 mt-2">Studio setup</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
